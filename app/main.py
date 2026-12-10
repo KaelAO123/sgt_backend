@@ -1,5 +1,7 @@
+from pathlib import Path
 from fastapi import FastAPI, Request, status
 from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
 from app.presentation.routes import router as tareas_router
 
 app = FastAPI(
@@ -9,6 +11,10 @@ app = FastAPI(
 )
 
 app.include_router(tareas_router)
+
+# Servir frontend estático en /app
+frontend_path = Path(__file__).parent.parent / "frontend"
+app.mount("/app", StaticFiles(directory=frontend_path, html=True), name="frontend")
 
 @app.get("/")
 def health_check():
